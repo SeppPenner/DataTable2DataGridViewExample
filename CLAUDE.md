@@ -11,7 +11,7 @@ folder and no CI file in the repository.
 One solution `src/DataTable2DataGridViewExample.sln` with exactly two projects:
 
 - `src/DataTable2DataGridViewExample/DataTable2DataGridViewExample.csproj`, `OutputType` `WinExe`,
-  `UseWindowsForms`, `TargetFramework` `net10.0-windows`, `RuntimeIdentifiers` `win-x64`,
+  `UseWindowsForms`, `TargetFramework` `net11.0-windows`, `RuntimeIdentifiers` `win-x64`,
   `ApplicationIcon` `Grid.ico`, the actual example.
 - `src/DataTable2DataGridViewExample.Tests/DataTable2DataGridViewExample.Tests.csproj`, MSTest,
   added in version 1.0.8.0.
@@ -41,7 +41,7 @@ Layout inside `src/DataTable2DataGridViewExample.Tests`:
   the table.
 - `GlobalUsings.cs`: all usings of the test project.
 
-The test project targets `net10.0-windows` with `UseWindowsForms`, not plain `net10.0`, because it
+The test project targets `net11.0-windows` with `UseWindowsForms`, not plain `net11.0`, because it
 references the Windows Forms executable. Everything under test is Windows Forms independent except
 the one test that binds a `DataGridView`.
 
@@ -60,7 +60,7 @@ dotnet build src/DataTable2DataGridViewExample.sln
 dotnet test src/DataTable2DataGridViewExample.sln
 ```
 
-- Single target framework `net10.0-windows` in both projects, no multi-targeting. Windows only, the
+- Single target framework `net11.0-windows` in both projects, no multi-targeting. Windows only, the
   projects are Windows Forms projects.
 - All build properties live directly in the two `.csproj` files and are duplicated there. There is
   **no** `Directory.Build.props` in this repository.
